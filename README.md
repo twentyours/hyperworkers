@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sparkling — Premium Unisex Sweatshirt E-Commerce
 
-## Getting Started
+남녀 공용 프리미엄 맨투맨 쇼핑몰 **Sparkling**의 풀스택 프로젝트입니다.
 
-First, run the development server:
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | React (Vite) + TypeScript + Tailwind CSS |
+| Backend | Node.js (Express) + TypeScript |
+| Database | PostgreSQL + Prisma ORM |
+| Auth | JWT (Access + Refresh Token) |
+| State | Zustand |
+| Animation | Framer Motion |
+| DevOps | Docker + Nginx |
+
+## Quick Start
+
+### 1. Docker Compose (전체 스택)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+docker-compose up -d
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:4000
+- PostgreSQL: localhost:5432
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 2. Local Development
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Backend:**
+```bash
+cd backend
+npm install
+npx prisma generate
+npx prisma db push
+npx tsx prisma/seed.ts
+npm run dev
+```
 
-## Learn More
+**Frontend:**
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Default Accounts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@sparkling.kr | admin1234 |
+| User | user@sparkling.kr | user1234 |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Pages
 
-## Deploy on Vercel
+- `/` — 홈 (Hero 슬라이더 + 추천 상품)
+- `/shop` — 전체 상품
+- `/shop/:id` — 상품 상세 (랜딩 스타일)
+- `/faq` — 자주 묻는 질문
+- `/login` — 로그인
+- `/register` — 회원가입
+- `/cart` — 장바구니
+- `/checkout` — 주문/결제
+- `/admin` — 관리자 대시보드
+- `/admin/products` — 상품 관리
+- `/admin/orders` — 주문 관리
+- `/admin/faq` — FAQ 관리
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## API Endpoints
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `backend/src/routes/` for full API documentation.
+
+## AWS Deployment
+
+- Frontend → S3 + CloudFront (or Docker on App Runner)
+- Backend → AWS App Runner (Docker)
+- Database → AWS RDS (PostgreSQL)
