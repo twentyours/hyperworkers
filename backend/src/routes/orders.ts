@@ -105,7 +105,7 @@ orderRouter.post("/payment/callback", async (req: Request, res: Response, next: 
       body: JSON.stringify({ amount: Number(amount) })
     });
 
-    const approvalData = await approvalResponse.json();
+    const approvalData = await approvalResponse.json() as any;
 
     if (approvalData.resultCode === "0000") {
       // Payment Approved

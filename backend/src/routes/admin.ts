@@ -54,7 +54,7 @@ adminRouter.put("/products/:id", async (req: Request, res: Response, next: NextF
   try {
     const data = productSchema.partial().parse(req.body);
     const product = await prisma.product.update({
-      where: { id: req.params.id },
+      where: { id: req.params.id as string },
       data,
     });
     res.json({ product });
@@ -66,7 +66,7 @@ adminRouter.put("/products/:id", async (req: Request, res: Response, next: NextF
 // DELETE /api/admin/products/:id
 adminRouter.delete("/products/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
-    await prisma.product.delete({ where: { id: req.params.id } });
+    await prisma.product.delete({ where: { id: req.params.id as string } });
     res.json({ success: true });
   } catch (err) {
     next(err);
@@ -99,7 +99,7 @@ adminRouter.put("/orders/:id", async (req: Request, res: Response, next: NextFun
     }).parse(req.body);
 
     const order = await prisma.order.update({
-      where: { id: req.params.id },
+      where: { id: req.params.id as string },
       data: { status },
       include: { items: true },
     });
@@ -133,7 +133,7 @@ adminRouter.put("/faq/:id", async (req: Request, res: Response, next: NextFuncti
     }).parse(req.body);
 
     const faq = await prisma.fAQQuestion.update({
-      where: { id: req.params.id },
+      where: { id: req.params.id as string },
       data: { answer, isPublic },
     });
     res.json({ faq });
@@ -145,7 +145,7 @@ adminRouter.put("/faq/:id", async (req: Request, res: Response, next: NextFuncti
 // DELETE /api/admin/faq/:id
 adminRouter.delete("/faq/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
-    await prisma.fAQQuestion.delete({ where: { id: req.params.id } });
+    await prisma.fAQQuestion.delete({ where: { id: req.params.id as string } });
     res.json({ success: true });
   } catch (err) {
     next(err);

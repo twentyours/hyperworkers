@@ -44,7 +44,7 @@ productRouter.get("/", async (req: Request, res: Response, next: NextFunction) =
 productRouter.get("/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const product = await prisma.product.findUnique({
-      where: { id: req.params.id },
+      where: { id: req.params.id as string },
     });
 
     if (!product || !product.isActive) {
